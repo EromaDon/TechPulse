@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ CyberBlog // Neon Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0512;
+            --panel-bg: rgba(18, 10, 36, 0.8);
+            --neon-purple: #bc13fe;
+            --neon-glow: #8b00ff;
+            --neon-cyan: #00f3ff;
+            --text-main: #f1e9ff;
+            --text-muted: #a49fc6;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(139, 0, 255, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(0, 243, 255, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px var(--neon-purple),
+                0 0 20px var(--neon-purple),
+                0 0 40px var(--neon-glow);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+            text-transform: uppercase;
+        }
+
+        /* Убрали тег form, чтобы исключить перезагрузки */
+        .form-box {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: 0 0 20px rgba(139, 0, 255, 0.2);
+            margin-bottom: 40px;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+        }
+
+        .form-box h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--neon-purple);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .form-box input, .form-box textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(139, 0, 255, 0.2);
+            border-radius: var(--radius);
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: rgba(10, 5, 18, 0.6);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .form-box input:focus, .form-box textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
+            background: rgba(10, 5, 18, 0.9);
+        }
+
+        .form-box button {
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--neon-purple);
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 0 0 var(--neon-purple);
+        }
+
+        .form-box button:hover {
+            box-shadow: inset 0 0 20px var(--neon-purple), 0 0 15px var(--neon-purple);
+            text-shadow: 0 0 5px #fff;
+            border-color: #fff;
+        }
+
+        .post {
+            background: var(--panel-bg);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .post:hover {
+            transform: translateY(-3px);
+            border-color: rgba(139, 0, 255, 0.5);
+            box-shadow: 0 0 20px rgba(139, 0, 255, 0.3);
+        }
+
+        .post h2 {
+            margin-top: 0;
+            font-size: 1.6rem;
+            color: #fff;
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+        }
+
+        .post p {
+            line-height: 1.7;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+            margin-bottom: 0;
+        }
+
+        .post-media {
+            max-width: 100%;
+            display: block;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.4);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+    .upload-zone {
+            border: 2px dashed rgba(188, 19, 254, 0.4);
+            background: rgba(10, 5, 18, 0.4);
+            border-radius: var(--radius);
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 243, 255, 0.05);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+        </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TechPulse</h1>
+            <p>// C++20 Core & SQLite3 Quantum Storage</p>
+        </header>
+
+        <div class="form-box">
+    <h3>[+] Создать новую трансляцию постов</h3>
+    <div class="input-group">
+        <input type="text" id="title" placeholder="> Заголовок_">
+    </div>
+    
+    <div class="input-group">
+        <div class="upload-zone" id="drop_zone" onclick="document.getElementById('file_input').click()">
+            <div id="upload_text">// ПЕРЕТАЩИТЕ МЕДИАФАЙЛ СЮДА ИЛИ КЛИКНИТЕ ДЛЯ ЗАГРУЗКИ</div>
+            <img id="preview_img" src="" style="display: none; max-height: 150px; border-radius: 8px; box-shadow: 0 0 10px var(--neon-cyan);">
+        </div>
+        <input type="file" id="file_input" accept="image/*" style="display: none;">
+    </div>
+
+    <div class="input-group">
+        <textarea id="content" rows="5" placeholder="> Введите текст записи..._"></textarea>
+    </div>
+    <button type="button" onclick="addPost()">Опубликовать поток</button>
+</div>
+
+        <div id="posts-container"></div>
+    </div>
+
+    <script>
+        function toBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+        // Логика кастомного инпута и превью изображений
+        document.addEventListener("DOMContentLoaded", () => {
+            const fileInput = document.getElementById('file_input');
+            const dropZone = document.getElementById('drop_zone');
+            const uploadText = document.getElementById('upload_text');
+            const previewImg = document.getElementById('preview_img');
+
+            // Клик по зоне открывает системное окно выбора файлов
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+
+            // Эффекты при перетаскивании файла мышкой над зоной
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.add('dragover');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove('dragover');
+                }, false);
+            });
+
+            // Обработка брошенного файла
+            dropZone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                fileInput.files = files; // Передаем файл в скрытый инпут
+                handleFiles(files);
+            });
+
+            // Функция отрисовки превью картинки
+            function handleFiles(files) {
+                if (files.length > 0) {
+                    const file = files[0];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            previewImg.src = e.target.result;
+                            previewImg.style.display = 'block';
+                            uploadText.innerText = `[ ФАЙЛ ГОТОВ К ОТПРАВКЕ: ${file.name.toUpperCase()} ]`;
+                        }
+                        reader.readAsDataURL(file);
+                    }
+                }
+            }
+        });
+
+        async function loadPosts() {
+            try {
+                const response = await fetch('/api/posts');
+                const posts = await response.json();
+                const container = document.getElementById('posts-container');
+                container.innerHTML = ''; 
+
+                if(!posts || posts.length === 0 || !Array.isArray(posts)) {
+                    container.innerHTML = '<div class="empty-state">// Терминал пуст. База данных ожидает логов...</div>';
+                    return;
+                }
+
+                // Тут должен быть строгий метод forEach
+                posts.reverse().forEach(post => {
+                    const postElement = document.createElement('div');
+                    postElement.className = 'post';
+                    
+                    let mediaHtml = '';
+                    if (post.media_url && post.media_url.trim() !== '') {
+                        mediaHtml = `<img src="${post.media_url}" class="post-media" alt="Embedded Content">`;
+                    }
+
+                    postElement.innerHTML = `
+                        <h2>${escapeHtml(post.title)}</h2>
+                        <p>${escapeHtml(post.content)}</p>
+                        ${mediaHtml}
+                    `;
+                    container.appendChild(postElement);
+                });
+            } catch (err) {
+                console.error("Ошибка загрузки данных:", err);
+            }
+        }
+
+        async function addPost() {
+            const title = document.getElementById('title').value.trim();
+            const content = document.getElementById('content').value.trim();
+            const fileInput = document.getElementById('file_input');
+
+            if (!title || !content) {
+                alert('Критическая ошибка: Поля заголовка и контента должны быть заполнены!');
+                return;
+            }
+
+            let mediaData = "";
+            if (fileInput.files.length > 0) {
+                try {
+                    mediaData = await toBase64(fileInput.files[0]);
+                } catch (e) {
+                    alert('Ошибка при кодировании файла.');
+                    return;
+                }
+            }
+
+            const response = await fetch('/api/posts/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, content, media_url: mediaData })
+            });
+
+            if (response.ok) {
+                // Очищаем текстовые поля
+                document.getElementById('title').value = '';
+                document.getElementById('content').value = '';
+                fileInput.value = '';
+                
+                // --- ВОТ ЭТИ СТРОЧКИ ДЛЯ ОЧИСТКИ ЗОНЫ ЗАГРУЗКИ ---
+                document.getElementById('preview_img').style.display = 'none';
+                document.getElementById('preview_img').src = '';
+                document.getElementById('upload_text').innerText = '// ПЕРЕТАЩИТЕ МЕДИАФАЙЛ СЮДА ИЛИ КЛИКНИТЕ ДЛЯ ЗАГРУЗКИ';
+                // ------------------------------------------------
+
+                // Обновляем ленту постов
+                loadPosts(); 
+            } else {
+                alert('Сбой синхронизации с ядром C++. Возможно, файл слишком большой.');
+            }
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        loadPosts();
+    </script>
+</body>
+</html>
